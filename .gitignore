@@ -1,0 +1,7 @@
+*.zip
+*.crx
+*.xpi
+*.log
+.env
+.DS_Store
+Thumbs.db

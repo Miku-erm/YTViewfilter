@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube View Filter",
+  "version": "1.2.5",
+  "description": "Hide YouTube videos/streams based on view count, with selectable parsing modes.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yt-view-filter@miku-erm.local",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": ["storage", "tabs", "scripting"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "icons": {
+    "256": "icon-256.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "256": "icon-256.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
